@@ -1,0 +1,84 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "joinmap"
+version = "0.1.0"
+description = "Universal Join Discovery & Multi-Hop Path Inference Tool for Relational Databases"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "Your Name", email = "your.email@example.com"}
+]
+keywords = ["database", "join", "discovery", "schema", "bigquery", "data-engineering"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Database",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+dependencies = [
+    "google-cloud-bigquery>=3.25.0",
+    "google-genai>=1.33.0",
+    "pandas>=2.2.0",
+    "networkx>=3.2.0",
+    "typer>=0.12.0",
+    "pyyaml>=6.0.0",
+    "jinja2>=3.1.0",
+    "datasketch>=1.6.0",
+    "tqdm>=4.66.0",
+    "python-dotenv>=1.0.0",
+    "tabulate>=0.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.1.0",
+    "pytest-asyncio>=0.23.0",
+    "black>=24.0.0",
+    "ruff>=0.3.0",
+    "mypy>=1.9.0",
+    "types-PyYAML>=6.0.0",
+    "types-tqdm>=4.66.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/joinmap"
+Documentation = "https://github.com/yourusername/joinmap#readme"
+Repository = "https://github.com/yourusername/joinmap.git"
+"Bug Tracker" = "https://github.com/yourusername/joinmap/issues"
+
+[project.scripts]
+joinmap = "joinmap.cli:main"
+
+[tool.setuptools]
+packages = ["joinmap", "joinmap.adapters", "joinmap.core", "joinmap.sql"]
+
+[tool.black]
+line-length = 100
+target-version = ['py311']
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]

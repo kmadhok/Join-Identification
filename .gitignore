@@ -1,0 +1,66 @@
+# Virtual environment
+venv/
+env/
+ENV/
+.venv
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Environment variables and credentials
+.env
+*.json
+!**/sql/*.json
+credentials/
+
+# Output directories
+out/
+output/
+results/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Logs
+*.log
+
+# MyPy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Ruff
+.ruff_cache/
+
+# Documentation and development notes
+*_DEMO.md
+*_SUCCESS.md
+*_ANALYSIS.md
+*_IMPROVEMENTS.md
+*_IMPLEMENTATION.md
+CLAUDE.md
+FINAL_SUCCESS.md
+SAMPLING_IMPLEMENTATION.md
+DATABASE_PORTABILITY_ANALYSIS.md
+EDGE_METRICS_IMPROVEMENTS.md
+CSV_DETECTION_SUCCESS.md
+join_prd_*.md

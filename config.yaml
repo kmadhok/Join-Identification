@@ -1,0 +1,116 @@
+# Joinmap Configuration
+# Default settings for join discovery analysis
+
+# Database connection
+connection:
+  driver: bigquery  # bigquery, snowflake, postgres
+  project: null  # Set via GOOGLE_CLOUD_PROJECT env var
+  dataset: null  # Set via BIGQUERY_DATASET env var
+  data_project: bigquery-public-data  # Project containing the data
+
+# Table selection - glob patterns for include/exclude
+include_tables: ["*"]  # Include all tables by default
+exclude_tables: ["*_staging", "*_tmp", "*_bak"]  # Exclude staging/temp tables
+
+# Profiling settings
+profiling:
+  sample_rows: 10000  # 0 = full scan; else sample this many rows
+  use_approx_distinct: true  # Use APPROX_COUNT_DISTINCT when available
+  min_distinct_keep: 10  # Skip columns with very low cardinality
+
+# Candidate blocking settings
+blocking:
+  use_name_block: true  # Use name similarity for blocking
+  use_sketch_block: false  # Use MinHash/LSH for large schemas (experimental)
+  minhash:
+    num_hashes: 64
+    sample_distinct: 20000
+
+# Overlap probe settings
+probes:
+  sample_distinct_per_col: 200  # Sample this many distinct values for overlap testing
+  require_hits: 1  # Minimum overlaps to shortlist a pair
+
+# Edge metrics settings
+edge_metrics:
+  thresholds:
+    # Row product thresholds for controlling expensive queries
+    max_row_product_exact: 50000000000  # 50 billion - use exact methods below this
+    max_row_product_approx: 200000000000  # 200 billion - use approximate methods below this
+    query_timeout_seconds: 60  # Maximum time per query
+    use_approximate_for_large: true  # Enable approximate processing for large pairs
+
+# Edge scoring thresholds
+metrics:
+  cov_threshold: 0.95  # Minimum coverage to consider a valid join
+  orphan_rate_max: 0.05  # Maximum orphan rate for valid joins
+  min_edge_score: 0.65  # Minimum edge score for graph building
+
+# Graph construction settings
+graph:
+  max_hops: 4  # Maximum path length to consider
+  degree_cap: 10  # Maximum edges per table node
+  alpha_len_penalty: 0.92  # Path length penalty factor
+
+# Composite key detection
+composite:
+  max_width: 2  # Maximum number of columns in composite keys
+  sample_pairs: 100000  # Sample size for composite key validation
+
+# LLM settings (optional)
+llm:
+  enabled: true  # Enable LLM assistance for name normalization
+  provider: gemini  # gemini, openai, etc.
+  model: gemini-2.0-flash-001
+  api_key: null  # Set via environment variable
+
+# Reporting settings
+report:
+  top_edges: 50  # Number of top edges to include in report
+  top_paths: 50  # Number of top paths to include in report
+  html: true  # Generate HTML report in addition to markdown
+  include_skipped: true  # Include skipped pairs in the report
+
+# Hybrid join discovery configuration
+hybrid:
+  # Enable hybrid mode (historical + current analysis)
+  enabled: true
+  prefer_historical: true  # Favor historical when available
+  prefer_historical: true  # Favor historical when available
+  
+  # Historical query analysis
+  historical:
+    lookback_days: 30  # Days to look back in query history
+    min_query_age_days: 1  # Minimum age of queries to consider
+    max_queries_to_analyze: 10000  # Maximum queries to parse
+    sources:
+      bigquery_jobs: false  # Disable BigQuery (using CSV + LLM)
+      csv_file: ./joinmap/queries/historical_queries.csv  # Path to CSV file
+      # use_llm_parsing: false  # Use LLM for SQL parsing (alternative to regex)
+      # snowflake: false  # Future: enable Snowflake query history
+      # postgres: false   # Future: enable PostgreSQL query stats
+    
+    # LLM parsing configuration
+    llm:
+      enabled: true  # Enable LLM-based SQL parsing
+      model: gemini-2.0-flash-001  # Gemini 2.0 Flash model
+      api_key: ${GEMINI_API_KEY}  # From environment variable
+      schema_file: ./joinmap/schema/enhanced_schema_example.json  # Schema with full table names
+      temperature: 0.1  # Low temperature for consistent parsing
+      max_tokens: 2048  # Response token limit
+      batch_size: 5  # Process queries in batches for efficiency
+      
+  # Mode selection thresholds
+  historical_recency_days: 30  # How recent queries must be for "enrich" mode
+  min_queries_threshold: 5    # Minimum queries for historical analysis
+  schema_freshness_days: 7     # How recent schema changes trigger validation
+  coverage_gap_threshold: 0.2  # Maximum gaps allowed for enrich mode
+  
+  # Execution preferences
+  prefer_historical: true  # Favor historical when available
+  auto_fallback: true      # Auto-fallback to full discovery on errors
+
+# Logging settings
+logging:
+  level: DEBUG  # DEBUG, INFO, WARNING, ERROR
+  file: null  # Log to file, null for console only

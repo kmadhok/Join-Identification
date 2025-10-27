@@ -1,0 +1,12 @@
+
+query_text,timestamp,user_email,job_id
+"SELECT o.order_id, c.customer_name FROM orders o INNER JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_date >= '2023-01-01'",2023-12-01T10:30:00Z,user1@example.com,csv_job_000001
+"SELECT u.user_id, u.user_name FROM users u LEFT JOIN user_sessions s ON u.user_id = s.user_id WHERE s.session_end IS NULL",2023-12-01T10:45:00Z,user2@example.com,csv_job_000002
+"SELECT p.product_id, p.product_name, i.quantity FROM products p INNER JOIN inventory_items i ON p.product_id = i.product_id WHERE i.quantity > 0",2023-12-01T11:00:00Z,user1@example.com,csv_job_000003
+"SELECT o.order_id, SUM(oi.quantity) as total_items FROM orders o INNER JOIN order_items oi ON o.order_id = oi.order_id GROUP BY o.order_id",2023-12-01T11:15:00Z,user3@example.com,csv_job_000004
+"SELECT u.user_id, u.user_name, o.order_id FROM users u INNER JOIN orders o ON u.user_id = o.user_id WHERE o.order_date >= '2023-12-01'",2023-12-01T11:30:00Z,user2@example.com,csv_job_000005
+"SELECT p.product_id, p.product_name, c.category_name FROM products p INNER JOIN categories c ON p.category_id = c.category_id",2023-12-01T11:45:00Z,user1@example.com,csv_job_000006
+"SELECT d.name, i.quantity, p.product_name FROM distribution_centers d INNER JOIN inventory_items i ON d.product_distribution_center_id = i.product_distribution_center_id INNER JOIN products p ON i.product_id = p.product_id",2023-12-01T12:00:00Z,user3@example.com,csv_job_000007
+"SELECT o.order_id, e.event_type, e.created_at FROM orders o INNER JOIN events e ON o.order_id = e.order_id WHERE e.event_type = 'order_completed'",2023-12-01T12:15:00Z,user2@example.com,csv_job_000008
+"SELECT u.user_id, COUNT(o.order_id) as order_count FROM users u LEFT JOIN orders o ON u.user_id = o.user_id GROUP BY u.user_id",2023-12-01T12:30:00Z,user1@example.com,csv_job_000009
+"SELECT oi.order_id, oi.quantity, p.product_name FROM order_items oi INNER JOIN products p ON oi.product_id = p.product_id WHERE oi.quantity > 5",2023-12-01T12:45:00Z,user3@example.com,csv_job_000010
